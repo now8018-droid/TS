@@ -1,0 +1,56 @@
+server_script '@ElectronAC/src/include/server.lua'
+client_script '@ElectronAC/src/include/client.lua'
+shared_script '@fiveguard/ai_module_fg-obfuscated.lua'
+shared_script '@fiveguard/protection_shared-obfuscated.lua'
+
+
+
+
+fx_version 'cerulean'
+lua54 'yes'
+game "gta5"
+
+this_is_a_map "yes"
+
+dependencies { 
+    '/server:4960',     -- ⚠️PLEASE READ⚠️; Requires at least SERVER build 4960.
+    '/gameBuild:2545',  -- ⚠️PLEASE READ⚠️; Requires at least GAME build 2545.
+    'tstudio_zmapdata',  -- ⚠️PLEASE READ⚠️; Requires to be started before this resource.
+}
+
+data_file 'GTXD_PARENTING_DATA' 'data/gtxd.meta'
+
+ui_page 'ui/index.html'
+
+files {
+    'data/gtxd.meta',
+    'ui/index.html',
+    'ui/*.js',
+    'ui/*.css',
+    'ui/*.png',
+    'ui/*.jpg',
+    'ui/*.svg'
+}
+
+shared_scripts {
+    'config/*.lua',
+    '@ox_lib/init.lua'
+}
+
+client_scripts {
+    'client/*.lua',
+}
+
+server_scripts {
+    'scripts/*.lua',
+    'ui/bootstrap.js'
+}
+
+escrow_ignore {
+    'config/*.lua',
+    'client/*.lua',
+    'scripts/*.lua',
+    'stream/vanilla/*.*'
+}
+dependency '/assetpacks'
+
